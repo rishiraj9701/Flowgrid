@@ -1,7 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+/**
+ * Locked UI Theme Slice
+ * FlowGrid appearance is locked consistently to its sky-to-paper visual language.
+ */
 const initialState = {
-    theme: "dark",
+    theme: "light",
 };
 
 const themeSlice = createSlice({
@@ -9,36 +13,16 @@ const themeSlice = createSlice({
     initialState,
     reducers: {
         toggleTheme: (state) => {
-            const theme = state.theme === "light" ? "dark" : "light";
-            localStorage.setItem("theme", theme);
-            if (theme === "dark") {
-                document.documentElement.classList.add("dark");
-            } else {
-                document.documentElement.classList.remove("dark");
-            }
-            state.theme = theme;
+            state.theme = "light";
+            document.documentElement.classList.remove("dark");
         },
-        setTheme: (state, action) => {
-            state.theme = action.payload;
-            if (action.payload === "dark") {
-                document.documentElement.classList.add("dark");
-            } else {
-                document.documentElement.classList.remove("dark");
-            }
+        setTheme: (state) => {
+            state.theme = "light";
+            document.documentElement.classList.remove("dark");
         },
         loadTheme: (state) => {
-            const theme = localStorage.getItem("theme");
-            if (theme) {
-                state.theme = theme;
-                if (theme === "dark") {
-                    document.documentElement.classList.add("dark");
-                } else {
-                    document.documentElement.classList.remove("dark");
-                }
-            } else {
-                state.theme = "dark";
-                document.documentElement.classList.add("dark");
-            }
+            state.theme = "light";
+            document.documentElement.classList.remove("dark");
         },
     },
 });

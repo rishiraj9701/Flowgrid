@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import { createWorkspaceAsync, selectWorkspaceAsync, fetchWorkspacesAsync } from "../features/workspaceSlice";
 import { logoutUser } from "../features/authSlice";
-import { toggleTheme } from "../features/themeSlice";
 import toast from "react-hot-toast";
 
 const WorkspaceOnboarding = () => {
@@ -28,7 +27,6 @@ const WorkspaceOnboarding = () => {
 
     const { user } = useSelector((state) => state.auth);
     const { workspaces } = useSelector((state) => state.workspace);
-    const { theme } = useSelector((state) => state.theme);
 
     const [wsName, setWsName] = useState("");
     const [wsDesc, setWsDesc] = useState("");
@@ -113,19 +111,6 @@ const WorkspaceOnboarding = () => {
                                 {user?.name || user?.email}
                             </span>
                         </div>
-
-                        <button
-                            type="button"
-                            onClick={() => dispatch(toggleTheme())}
-                            className="size-8 flex items-center justify-center rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 transition"
-                            aria-label="Toggle theme"
-                        >
-                            {theme === "light" ? (
-                                <Moon className="size-4" />
-                            ) : (
-                                <Sun className="size-4 text-amber-400" />
-                            )}
-                        </button>
 
                         <button
                             type="button"

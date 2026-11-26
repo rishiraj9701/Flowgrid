@@ -71,7 +71,7 @@ function WorkspaceDropdown() {
             >
                 <div className="flex items-center gap-2.5 min-w-0">
                     <img
-                        src={currentWorkspace?.image_url || "/favicon.ico"}
+                        src={currentWorkspace?.image_url || "/favicon.svg"}
                         alt={currentWorkspace?.name || "Workspace"}
                         className="size-7 rounded-xl shadow-2xs border border-slate-200/80 dark:border-slate-700 object-cover shrink-0"
                     />
@@ -100,7 +100,7 @@ function WorkspaceDropdown() {
                                 className="flex items-center gap-2.5 px-2.5 py-1.5 cursor-pointer rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-colors"
                             >
                                 <img
-                                    src={ws.image_url || "/favicon.ico"}
+                                    src={ws.image_url || "/favicon.svg"}
                                     alt={ws.name}
                                     className="size-6 rounded-md object-cover border border-zinc-200/80 dark:border-zinc-700 shrink-0"
                                 />

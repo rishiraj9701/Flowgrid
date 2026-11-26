@@ -1,12 +1,9 @@
 import { useState } from 'react'
 import { User, Bell, Palette, Check } from 'lucide-react'
-import { useDispatch, useSelector } from 'react-redux'
-import { toggleTheme } from '../features/themeSlice'
+import { useSelector } from 'react-redux'
 import toast from 'react-hot-toast'
 
 export default function Settings() {
-    const dispatch = useDispatch()
-    const { theme } = useSelector((state) => state.theme)
     const authUser = useSelector((state) => state.auth?.user)
     const isDemoMode = useSelector((state) => state.auth?.isDemoMode)
 
@@ -239,39 +236,25 @@ export default function Settings() {
                                     Appearance
                                 </h3>
                                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                    Customize theme and interface appearance.
+                                    FlowGrid interface appearance is locked to its signature sky-to-paper continuous theme.
                                 </p>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-4">
-                                <div
-                                    onClick={() => theme !== 'light' && dispatch(toggleTheme())}
-                                    className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
-                                        theme === 'light'
-                                            ? 'border-blue-600 bg-blue-50/40 dark:bg-blue-950/20'
-                                            : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'
-                                    }`}
-                                >
-                                    <div className="h-20 rounded-xl bg-white border border-slate-200 shadow-2xs p-2 flex flex-col justify-between mb-3">
-                                        <div className="w-12 h-2 bg-slate-200 rounded" />
-                                        <div className="w-full h-8 bg-slate-100 rounded" />
+                            <div className="max-w-md p-5 rounded-2xl border-2 border-blue-500/80 bg-blue-50/40">
+                                <div className="h-20 rounded-xl bg-white border border-slate-200 shadow-2xs p-3 flex flex-col justify-between mb-3">
+                                    <div className="w-16 h-2 bg-blue-500 rounded" />
+                                    <div className="w-full h-8 bg-slate-100 rounded flex items-center px-2 text-[10px] text-slate-500">
+                                        Sky-to-paper continuous canvas
                                     </div>
-                                    <p className="text-xs font-bold text-slate-900 dark:text-white">Light Mode</p>
                                 </div>
-
-                                <div
-                                    onClick={() => theme !== 'dark' && dispatch(toggleTheme())}
-                                    className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
-                                        theme === 'dark'
-                                            ? 'border-blue-600 bg-blue-50/40 dark:bg-blue-950/20'
-                                            : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'
-                                    }`}
-                                >
-                                    <div className="h-20 rounded-xl bg-[#0f172a] border border-slate-800 shadow-2xs p-2 flex flex-col justify-between mb-3">
-                                        <div className="w-12 h-2 bg-slate-700 rounded" />
-                                        <div className="w-full h-8 bg-slate-800 rounded" />
+                                <div className="flex items-center justify-between">
+                                    <div>
+                                        <p className="text-xs font-bold text-slate-900">Standard Continuous Theme</p>
+                                        <p className="text-[11px] text-slate-500">Optimized for contrast, clarity &amp; focus</p>
                                     </div>
-                                    <p className="text-xs font-bold text-slate-900 dark:text-white">Dark Mode</p>
+                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
+                                        Active
+                                    </span>
                                 </div>
                             </div>
                         </div>

@@ -25,7 +25,7 @@ const Footer = ({ className = '', variant = 'dashboard' }) => {
                 <p className={`text-xs sm:text-sm tracking-normal ${textClass}`}>
                     Designed &amp; Developed by{' '}
                     <a
-                        href="https://rishirajshukla.netlify.app/"
+                        href="https://rishirajshukla.in"
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`font-medium underline underline-offset-4 transition-colors ${linkClass}`}

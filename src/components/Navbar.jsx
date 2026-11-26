@@ -2,8 +2,6 @@ import { useState, useRef, useEffect, useMemo } from 'react'
 import {
     SearchIcon,
     PanelLeft,
-    MoonIcon,
-    SunIcon,
     Folder,
     CheckSquare,
     X,
@@ -15,14 +13,12 @@ import {
 } from 'lucide-react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
-import { toggleTheme } from '../features/themeSlice'
 import { logoutUser, exitDemoMode } from '../features/authSlice'
 import AuthDialog from './AuthDialog'
 
 const Navbar = ({ setIsSidebarOpen }) => {
     const dispatch = useDispatch()
     const navigate = useNavigate()
-    const { theme } = useSelector((state) => state.theme)
     const { currentWorkspace } = useSelector((state) => state.workspace)
     const { isAuthenticated, isDemoMode, user } = useSelector((state) => state.auth)
 
@@ -272,27 +268,12 @@ const Navbar = ({ setIsSidebarOpen }) => {
                     <button
                         type="button"
                         onClick={() => navigate('/calendar')}
-                        className="relative size-10 rounded-full bg-white dark:bg-[#111726] border border-slate-200/90 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors shadow-2xs"
+                        className="relative size-10 rounded-full bg-white/90 border border-slate-200/90 flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs"
                         aria-label="Notifications"
                         title="Notifications"
                     >
                         <Bell className="size-4.5" strokeWidth={1.8} />
-                        <span className="absolute top-2.5 right-2.5 size-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-[#111726]" />
-                    </button>
-
-                    {/* Dark/Light Theme Toggle */}
-                    <button
-                        type="button"
-                        onClick={() => dispatch(toggleTheme())}
-                        className="size-10 rounded-full bg-white dark:bg-[#111726] border border-slate-200/90 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors shadow-2xs"
-                        aria-label="Toggle theme"
-                        title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-                    >
-                        {theme === 'light' ? (
-                            <MoonIcon className="size-4.5 text-slate-700" strokeWidth={1.8} />
-                        ) : (
-                            <SunIcon className="size-4.5 text-amber-400" strokeWidth={1.8} />
-                        )}
+                        <span className="absolute top-2.5 right-2.5 size-2 rounded-full bg-rose-500 ring-2 ring-white" />
                     </button>
 
                     {/* User Profile Area */}
